@@ -85,7 +85,6 @@ a {
     padding: 10px 17px;
     color: var(--green);
     font-size: 12px;
-    transition: 0.3s;
 }
 
 .nav-button:hover {
@@ -188,7 +187,13 @@ h1 {
 .secondary-button {
     padding: 14px 20px;
     font-size: 12px;
-    transition: 0.3s;
+}
+
+.nav-button,
+.primary-button,
+.secondary-button {
+    border-radius: 14px;
+    transition: transform 300ms ease, box-shadow 300ms ease, background-color 300ms ease, color 300ms ease;
 }
 
 .primary-button {
@@ -204,8 +209,28 @@ h1 {
 
 .primary-button:hover,
 .secondary-button:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(93, 230, 138, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(93, 230, 138, 0.16);
+}
+
+.nav-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(93, 230, 138, 0.16);
+}
+
+.primary-button:hover {
+    background-color: #b4ffc2;
+}
+
+.secondary-button:hover {
+    background-color: rgba(93, 230, 138, 0.1);
+}
+
+.nav-button:active,
+.primary-button:active,
+.secondary-button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 8px rgba(93, 230, 138, 0.14);
 }
 
 .hero-details {
