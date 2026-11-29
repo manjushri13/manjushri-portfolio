@@ -96,6 +96,30 @@ if (currentYear) {
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".skill-card").forEach((card) => {
+        card.addEventListener("pointerenter", () => {
+            card.open = true;
+        });
+
+        card.addEventListener("pointerleave", () => {
+            if (!card.contains(document.activeElement)) {
+                card.open = false;
+            }
+        });
+
+        card.addEventListener("focusin", () => {
+            card.open = true;
+        });
+
+        card.addEventListener("focusout", (event) => {
+            if (!card.contains(event.relatedTarget) && !card.matches(":hover")) {
+                card.open = false;
+            }
+        });
+    });
+}
+
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js-enabled");
 
@@ -110,23 +134,5 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
 
     document.querySelectorAll(".reveal").forEach((element) => {
         revealObserver.observe(element);
-    });
-}
-
-if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".project-card").forEach((card) => {
-        card.addEventListener("pointermove", (event) => {
-            const bounds = card.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width;
-            const y = (event.clientY - bounds.top) / bounds.height;
-            const rotateY = (x - 0.5) * 5;
-            const rotateX = (0.5 - y) * 5;
-
-            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
-        });
-
-        card.addEventListener("pointerleave", () => {
-            card.style.transform = "";
-        });
     });
 }
