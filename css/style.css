@@ -178,6 +178,7 @@ h1 {
 
 .hero-buttons {
     display: flex;
+    align-items: center;
     gap: 15px;
     margin-top: 30px;
     flex-wrap: wrap;
@@ -187,6 +188,26 @@ h1 {
 .secondary-button {
     padding: 14px 20px;
     font-size: 12px;
+}
+
+.hero-buttons .primary-button,
+.hero-buttons .secondary-button {
+    display: inline-flex;
+    min-width: 170px;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.download-icon {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
 }
 
 .nav-button,
