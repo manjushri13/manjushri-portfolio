@@ -530,6 +530,7 @@ h1 {
     color: var(--muted);
     font-size: 15px;
     line-height: 2;
+    text-align: justify;
 }
 
 .education-mark {
