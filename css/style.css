@@ -533,6 +533,13 @@ h1 {
     text-align: justify;
 }
 
+@media (max-width: 768px) {
+    .about-copy p {
+        overflow-wrap: break-word;
+        text-align: left;
+    }
+}
+
 .education-mark {
     display: inline-flex;
     width: 42px;
